@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1324">
+  <title>Ghana Bundle Hub | Buy Data Bundles</title>
+  <meta name="description" content="Buy affordable Ghana data bundles quickly and securely.">
+  <style>
+    :root{--navy:#0b1324;--navy2:#121f36;--green:#20c878;--green2:#10a965;--ink:#142033;--muted:#64748b;--line:#e6edf4;--bg:#f4f7fb;--white:#fff;--gold:#ffd166}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+    .topbar{background:var(--navy);color:#dce6f5;font-size:12px;text-align:center;padding:10px 14px;letter-spacing:.2px}
+    header{background:linear-gradient(135deg,var(--navy),#172a47);color:#fff;padding:22px 18px 64px}
+    .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:18px;letter-spacing:-.4px}
+    .logo{width:40px;height:40px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#062417;font-weight:900;font-size:20px;box-shadow:0 8px 24px #20c87833}
+    .navtag{border:1px solid #ffffff26;background:#ffffff0d;padding:9px 13px;border-radius:999px;font-size:12px;color:#dbe7f6}
+    .hero{max-width:1080px;margin:42px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#20c8781c;color:#7df0b5;border:1px solid #20c87845;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:750}
+    h1{font-size:clamp(36px,6vw,60px);line-height:1.04;letter-spacing:-2px;margin:18px 0 16px;max-width:650px}
+    h1 span{color:var(--green)}
+    .hero p{color:#c2cfe1;line-height:1.7;max-width:530px;margin:0;font-size:15px}
+    .hero-art{min-height:220px;display:grid;place-items:center;position:relative}
+    .orbit{width:230px;height:230px;border-radius:50%;border:1px solid #ffffff1c;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#20c8781a,transparent 68%)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #ffffff25;border-radius:50%;inset:20px}
+    .orbit:after{inset:45px}
+    .phone{width:112px;height:178px;border:5px solid #eaf2fb;border-radius:24px;background:linear-gradient(160deg,#173250,#0a1729);box-shadow:0 20px 60px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transform:rotate(-7deg);z-index:2}
+    .phone .signal{width:48px;height:48px;border-radius:16px;background:var(--green);display:grid;place-items:center;color:#082618;font-size:25px;font-weight:900}
+    .phone .bars{display:flex;gap:5px;align-items:end;height:22px}.phone .bars i{display:block;width:7px;border-radius:4px;background:#a7f3d0}.phone .bars i:nth-child(1){height:8px}.phone .bars i:nth-child(2){height:13px}.phone .bars i:nth-child(3){height:18px}.phone small{color:#c8d5e6;font-size:10px;letter-spacing:1.3px}
+    .float{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 12px 35px #0002;font-size:12px;font-weight:800;z-index:3}.float b{color:var(--green2);font-size:17px;display:block;margin-bottom:2px}.float.one{top:25px;left:4px}.float.two{bottom:20px;right:0}
+    main{max-width:1080px;margin:-32px auto 60px;padding:0 18px}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+    .benefit{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px #172a4707}
+    .benefit .ic{width:38px;height:38px;flex-shrink:0;border-radius:12px;background:#e9fbf2;color:#129b5b;display:grid;place-items:center;font-weight:900;font-size:17px}
+    .benefit strong{display:block;font-size:13px}.benefit small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 18px}
+    .sectionhead h2{font-size:26px;letter-spacing:-.8px;margin:0}.sectionhead p{margin:7px 0 0;color:var(--muted);font-size:13px}
+    .pill{background:#e7f9ef;color:#13864e;font-weight:800;font-size:11px;padding:8px 11px;border-radius:999px;white-space:nowrap}
+    .content{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .plan{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:17px;cursor:pointer;transition:.18s;position:relative;text-align:left;color:inherit;width:100%;font:inherit}
+    .plan:hover{transform:translateY(-3px);border-color:#a6e8c5;box-shadow:0 12px 28px #172a470d}
+    .plan.selected{border-color:var(--green);box-shadow:0 0 0 3px #20c8781c}
+    .plan .gb{font-size:24px;font-weight:900;letter-spacing:-.8px;margin:5px 0 12px}
+    .plan .price{font-size:20px;font-weight:850;color:var(--green2)}
+    .plan .sub{font-size:11px;color:var(--muted);margin-top:5px}
+    .plan .check{position:absolute;right:13px;top:13px;width:21px;height:21px;border:1.5px solid #d5e0ea;border-radius:50%;display:grid;place-items:center;font-size:12px;color:transparent}
+    .plan.selected .check{background:var(--green);border-color:var(--green);color:#062417}
+    .order{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #172a4708;position:sticky;top:16px}
+    .order h3{font-size:19px;margin:0 0 6px;letter-spacing:-.4px}.order .desc{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.5}
+    label{display:block;font-size:12px;font-weight:800;margin:15px 0 8px}
+    input,select{width:100%;border:1px solid #dce5ee;border-radius:12px;padding:14px 13px;font:inherit;font-size:14px;background:#fbfdff;outline:none}
+    input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #20c87820}
+    .summary{margin:18px 0;padding:15px;border-radius:14px;background:#f5f8fb}
+    .sumrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:7px 0;color:#526174}.sumrow.total{font-size:16px;font-weight:900;color:var(--ink);border-top:1px solid #e1e8f0;padding-top:12px;margin-top:12px}
+    .paybtn{width:100%;border:0;border-radius:13px;background:var(--green);color:#052719;font-weight:900;font-size:14px;padding:16px;cursor:pointer;box-shadow:0 8px 18px #20c8782d;transition:.15s}
+    .paybtn:hover{background:#18b96c;transform:translateY(-1px)}.paybtn:disabled{opacity:.6;cursor:wait;transform:none}
+    .secure{font-size:10px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
+    .notice{display:none;margin-top:12px;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}.notice.show{display:block}.notice.error{background:#fff0ef;color:#a33b30}.notice.info{background:#eef6ff;color:#265f9b}
+    .how{margin-top:40px;background:var(--navy);border-radius:22px;padding:24px;color:#fff}.how h2{margin:0 0 18px;font-size:22px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#ffffff0a;border:1px solid #ffffff15;border-radius:15px;padding:17px}.step b{color:var(--green);font-size:12px}.step strong{display:block;margin:8px 0;font-size:14px}.step p{margin:0;color:#b9c8dc;font-size:12px;line-height:1.6}
+    footer{text-align:center;padding:24px 16px;color:#8090a5;font-size:11px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:8px;margin-top:32px}.hero-art{min-height:190px}.orbit{width:190px;height:190px}.phone{transform:scale(.85) rotate(-7deg)}.content{grid-template-columns:1fr}.order{position:static}.plans{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){header{padding-bottom:58px}.navtag{display:none}.hero h1{letter-spacing:-1.4px}.benefits{grid-template-columns:1fr;gap:8px}.benefit{padding:12px}.plans{grid-template-columns:repeat(2,1fr)}.plan{padding:15px}.sectionhead{align-items:start;flex-direction:column}.steps{grid-template-columns:1fr}.how{padding:20px}.content{gap:14px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">Fast data bundles • Simple ordering • Secure checkout</div>
+  <header>
+    <div class="nav">
+      <div class="brand"><div class="logo">GH</div><span>Ghana Bundle Hub</span></div>
+      <div class="navtag">DATA MADE SIMPLE</div>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">● YOUR DATA, YOUR WAY</div>
+        <h1>Stay connected.<br><span>Spend less.</span></h1>
+        <p>Choose your data bundle, enter the number you want to load, and follow the secure checkout steps. Easy bundles for everyday browsing.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit">
+          <div class="phone"><div class="signal">↯</div><div class="bars"><i></i><i></i><i></i></div><small>DATA READY</small></div>
+        </div>
+        <div class="float one"><b>1GB</b>from GH₵5</div>
+        <div class="float two"><b>24/7</b>Order online</div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="benefits">
+      <div class="benefit"><div class="ic">✓</div><div><strong>Easy ordering</strong><small>Choose a bundle in seconds</small></div></div>
+      <div class="benefit"><div class="ic">₵</div><div><strong>Affordable prices</strong><small>Clear prices in Ghana cedis</small></div></div>
+      <div class="benefit"><div class="ic">↗</div><div><strong>Secure checkout</strong><small>Moolre payment connection</small></div></div>
+    </div>
+    <div class="sectionhead">
+      <div><h2>Choose your bundle</h2><p>Select the data amount that works for you.</p></div>
+      <div class="pill">GH₵ GHS</div>
+    </div>
+    <div class="content">
+      <section>
+        <div class="plans" id="plans"></div>
+        <div class="how">
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="step"><b>STEP 01</b><strong>Choose a bundle</strong><p>Select your preferred data amount and check the price.</p></div>
+            <div class="step"><b>STEP 02</b><strong>Enter your number</strong><p>Type the Ghana phone number that should receive the data.</p></div>
+            <div class="step"><b>STEP 03</b><strong>Pay securely</strong><p>Continue to Moolre checkout when the payment service is connected.</p></div>
+          </div>
+        </div>
+      </section>
+      <aside class="order">
+        <h3>Your order</h3>
+        <p class="desc">Check your bundle and recipient number before checkout.</p>
+        <label for="network">Network</label>
+        <select id="network">
+          <option value="">Choose network</option>
+          <option>MTN</option><option>Telecel</option><option>AT</option>
+        </select>
+        <label for="phone">Recipient phone number</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0241234567" maxlength="13">
+        <div class="summary">
+          <div class="sumrow"><span>Bundle</span><strong id="sumBundle">1GB</strong></div>
+          <div class="sumrow"><span>Network</span><strong id="sumNetwork">Not selected</strong></div>
+          <div class="sumrow total"><span>Total</span><strong id="sumPrice">GH₵5.00</strong></div>
+        </div>
+        <button class="paybtn" id="payBtn">Continue to payment →</button>
+        <div class="notice" id="notice" role="status"></div>
+        <p class="secure">🔒 Payment will be handled through Moolre after the merchant checkout is connected.</p>
+      </aside>
+    </div>
+  </main>
+  <footer>© <span id="year"></span> Ghana Bundle Hub. All rights reserved.</footer>
+<script>
+  const bundles = [
+    {id:"1gb",name:"1GB",price:5},{id:"2gb",name:"2GB",price:10},
+    {id:"5gb",name:"5GB",price:25},{id:"10gb",name:"10GB",price:50},
+    {id:"15gb",name:"15GB",price:75},{id:"20gb",name:"20GB",price:100}
+  ];
+  let selected = bundles[0];
+  const plans = document.getElementById("plans");
+  const network = document.getElementById("network");
+  const phone = document.getElementById("phone");
+  const notice = document.getElementById("notice");
+  const payBtn = document.getElementById("payBtn");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function renderPlans(){
+    plans.innerHTML = "";
+    bundles.forEach(b=>{
+      const btn=document.createElement("button");
+      btn.type="button"; btn.className="plan"+(b.id===selected.id?" selected":"");
+      btn.setAttribute("aria-pressed",b.id===selected.id);
+      btn.innerHTML=`<span class="check">✓</span><div class="gb">${b.name}</div><div class="price">GH₵${b.price.toFixed(2)}</div><div class="sub">Data bundle</div>`;
+      btn.addEventListener("click",()=>{selected=b;renderPlans();updateSummary();});
+      plans.appendChild(btn);
+    });
+  }
+  function updateSummary(){
+    document.getElementById("sumBundle").textContent=selected.name;
+    document.getElementById("sumPrice").textContent="GH₵"+selected.price.toFixed(2);
+    document.getElementById("sumNetwork").textContent=network.value||"Not selected";
+  }
+  network.addEventListener("change",updateSummary);
+  function showNotice(message,type="info"){notice.textContent=message;notice.className="notice show "+type;}
+  function normalizeGhanaPhone(value){
+    let v=value.replace(/[^\d+]/g,"");
+    if(v.startsWith("+233"))v="0"+v.slice(4);
+    else if(v.startsWith("233"))v="0"+v.slice(3);
+    return v;
+  }
+  payBtn.addEventListener("click",async()=>{
+    notice.className="notice";
+    const net=network.value;
+    const recipient=normalizeGhanaPhone(phone.value.trim());
+    if(!net){showNotice("Please choose your mobile network.","error");network.focus();return;}
+    if(!/^0\d{9}$/.test(recipient)){showNotice("Enter a valid Ghana phone number, for example 0241234567.","error");phone.focus();return;}
+    payBtn.disabled=true;payBtn.textContent="Preparing checkout…";
+    try{
+      const response=await fetch("/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bundleId:selected.id,bundle:selected.name,amount:selected.price,currency:"GHS",network:net,recipient})});
+      const result=await response.json().catch(()=>({}));
+      if(response.ok&&result.authorization_url){window.location.href=result.authorization_url;return;}
+      showNotice(result.message||"Moolre checkout is not connected yet. The website design is ready; payment credentials and server setup are still needed.","info");
+    }catch(e){
+      showNotice("Checkout server is not deployed yet. Upload this project to Vercel and complete the Moolre server setup.","info");
+    }finally{payBtn.disabled=false;payBtn.textContent="Continue to payment →";}
+  });
+  renderPlans();updateSummary();
+</script>
+</body>
+</html>
