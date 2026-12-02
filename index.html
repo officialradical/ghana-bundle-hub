@@ -172,10 +172,14 @@
 }
   payBtn.addEventListener("click",async()=>{
     notice.className="notice";
-    const net=network.value;
-    const recipient=normalizeGhanaPhone(phone.value.trim());
-    if(!net){showNotice("Please choose your mobile network.","error");network.focus();return;}
-    if(!/^0\d{9}$/.test(recipient)){showNotice("Enter a valid Ghana phone number, for example 0241234567.","error");phone.focus();return;}
+ 
+  const net = String(network.value || "").trim();
+const recipient = normalizeGhanaPhone(phone.value);
+
+if (!net || !/^0\d{9}$/.test(recipient)) {
+  showNotice("Please choose a network and enter a valid 10-digit Ghana phone number.");
+  return;
+}
     payBtn.disabled=true;payBtn.textContent="Preparing checkout…";
     try{
       const response=await fetch("/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bundleId:selected.id,bundle:selected.name,amount:selected.price,currency:"GHS",network:net,recipient})});
