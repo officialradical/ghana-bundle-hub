@@ -162,11 +162,14 @@
   network.addEventListener("change",updateSummary);
   function showNotice(message,type="info"){notice.textContent=message;notice.className="notice show "+type;}
   function normalizeGhanaPhone(value){
-    let v=value.replace(/[^\d+]/g,"");
-    if(v.startsWith("+233"))v="0"+v.slice(4);
-    else if(v.startsWith("233"))v="0"+v.slice(3);
-    return v;
+  let v = String(value || "").trim().replace(/\D/g, "");
+
+  if (v.startsWith("233")) {
+    v = "0" + v.slice(3);
   }
+
+  return v;
+}
   payBtn.addEventListener("click",async()=>{
     notice.className="notice";
     const net=network.value;
