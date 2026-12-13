@@ -1,29 +1,69 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ message: "Method not allowed" });
+    return res.status(405).json({
+      message: "Method not allowed"
+    });
   }
 
   try {
     const {
       amount,
       bundle,
+      bundleId,
       network,
-      phone
+      phone,
+      recipient
     } = req.body || {};
 
-    // Only allow the bundle prices on your website
-    const allowedPrices = [5, 10, 25, 50, 75, 100];
+    // Accept bundle sizes from 1GB to 200GB.
+    // Each GB costs GH₵5.
+    const match = /^([1-9]\d{0,2})gb$/i.exec(
+      String(bundleId || "")
+    );
+
+    if (!match) {
+      return res.status(400).json({
+        message: "Invalid bundle selected"
+      });
+    }
+
+    const gb = Number(match[1]);
+
+    if (gb < 1 || gb > 200) {
+      return res.status(400).json({
+        message: "Invalid bundle size"
+      });
+    }
+
+    const expectedPrice = gb * 5;
     const price = Number(amount);
 
-    if (!allowedPrices.includes(price)) {
+    if (
+      !Number.isFinite(price) ||
+      price !== expectedPrice ||
+      String(bundle || "").toUpperCase() !== gb + "GB"
+    ) {
       return res.status(400).json({
         message: "Invalid bundle amount"
       });
     }
 
-    if (!network || !phone) {
+    // Accept either phone or recipient from the website.
+    let destinationPhone = String(
+      recipient || phone || ""
+    ).trim().replace(/\D/g, "");
+
+    if (destinationPhone.startsWith("233")) {
+      destinationPhone = "0" + destinationPhone.slice(3);
+    }
+
+    if (
+      !["MTN", "Telecel", "AT"].includes(network) ||
+      !/^0\d{9}$/.test(destinationPhone)
+    ) {
       return res.status(400).json({
-        message: "Please provide network and phone number"
+        message: "Please provide a valid network and 10-digit Ghana phone number"
       });
     }
 
@@ -71,7 +111,7 @@ export default async function handler(req, res) {
           metadata: {
             bundle: bundle || "",
             network,
-            phone
+            phone: destinationPhone
           }
         })
       }
@@ -96,6 +136,7 @@ export default async function handler(req, res) {
       message:
         result.message || "Could not create payment link"
     });
+
   } catch (error) {
     return res.status(500).json({
       message: "Payment server error"
